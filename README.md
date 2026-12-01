@@ -1,8 +1,30 @@
-# G70 Cockpit Launcher
+# Stinger Cockpit Launcher
 
-A standalone **HOME** launcher for the Genesis G70 Gen5W head unit (Android 4.4 / API 19, 1920×720). It is installed as its own NEMESIS package — the same kind of package as other tools in NEMESIS Manager — and does **not** depend on Gen5WLauncher or a theme pack.
+## Stinger version
 
-Icons, wallpapers, the store favicon, and the cockpit look are original to this project (clean line icons with copper sport accents). They are not taken from any other launcher.
+This `stinger` branch is the Kia Stinger (2022, Gen5W) adaptation of the G70 Cockpit Launcher. `main` stays the untouched upstream G70 code so it can keep syncing with [nathanflippi-rgb/g70-cockpit-launcher](https://github.com/nathanflippi-rgb/g70-cockpit-launcher).
+
+**What changed from the G70 version**
+
+- New Android id `com.zubie.stingerhome` (sources moved to `src/com/zubie/stingerhome`) and NEMESIS id `zubie.stinger-cockpit-launcher`, so it installs next to the G70 build instead of replacing it. App name: **Stinger Cockpit**.
+- Bluelink button and key action are now **Kia Connect**; G-force estimate uses the Stinger's 114.4 in wheelbase.
+- Signed with the v1 SHA-1 scheme the KitKat head unit needs (`BUILDING.md`); signing keys are never committed.
+- The artwork is still the upstream line art; no Kia logos were added.
+- Not run on a car yet: dock targets, drive-mode numbers and climate taps are unverified on a Stinger.
+
+**Install options** (park first; NEMESIS must already be installed)
+
+1. **NEMESIS app package (recommended).** Build with `./build.sh` (or use a release zip), put `NEMESIS.data` and `packages/` on the root of a FAT32/exFAT stick and confirm in NEMESIS. Press Home and choose Stinger Cockpit, "Just once" first.
+2. **HMG-API tile + star key, installed through NEMESIS.** With [HMG-API](https://github.com/Open-HMG/HMG-API) 1.1.0+ installed, the `hmgapi/` folder builds two mods and their NEMESIS packages: `stinger-cockpit-shortcut` (tile and star key for the app from option 1) and `stinger-cockpit` (bundles the app too; use instead of option 1, not with it). See [hmgapi/README.md](hmgapi/README.md).
+
+
+A standalone **HOME** launcher for a **2022 Kia Stinger** Gen5W head unit (Android 4.4 / API 19, 1920×720). It is a fork of [G70 Cockpit Launcher](https://github.com/nathanflippi-rgb/g70-cockpit-launcher), retargeted for Stinger / Kia branding and a distinct application id so it can sit next to (and will not overwrite) the G70 package.
+
+It is installed as its own NEMESIS package and does **not** depend on Gen5WLauncher or a theme pack.
+
+Icons, wallpapers, the store favicon, and the cockpit look are the upstream project’s original line icons with a copper sport accent. No official Kia or Genesis trademark logos are used.
+
+This has **not** been run on a Stinger yet. Stock app package names, climate commands, and drive-mode numbers are taken from shared Hyundai/Kia/Genesis Gen5W work (and the G70 tree). Confirm them on your car before relying on climate taps or treating gauge labels as exact.
 
 ## What you get
 
@@ -13,12 +35,14 @@ Icons, wallpapers, the store favicon, and the cockpit look are original to this 
   - **Media** — stock media-source / audio app
   - **All Apps** — the in-launcher app drawer (4×2 pages, plus other installed apps)
   - **NEMESIS** — NEMESIS Manager
-- In-launcher hubs for Media, Phone, Navigation, Climate (live DATC, proven commands on explicit taps only), and Setup.
-- **HU Gauges** opens `com.nathan.hugauges` when that app is installed.
+- In-launcher hubs for Media, Phone, Navigation, Climate (live DATC; commands only on explicit taps), and Setup.
+- **Stinger Gauges** opens `com.zubie.stingergauges` when that app is installed.
 - **Stock Launcher** in Setup (and a long-press on the home pages) returns to the factory home.
-- Setup also includes G70-styled **Screen Layout** (themes including Auto day 7:00-19:00, accent colour, screen saver), **Button** mapping for the nav-bezel star, steering-wheel star, MODE, and up/down keys, **General** (software/system info and a Date & Time shortcut), and **Sound** (shortcut into the stock sound settings).
+- Setup also includes **Screen Layout** (themes including Auto day 7:00-19:00, accent colour, screen saver), **Button** mapping for the nav-bezel star, steering-wheel star, MODE, and up/down keys, **General** (software/system info and a Date & Time shortcut), and **Sound** (shortcut into the stock sound settings).
 
 ### Dock targets
+
+These are the shared Gen5W `com.hkmc` / `com.daudio` component names from the upstream catalog. They are **unverified on a US 2022 Stinger**. If a target is missing, the app shows a toast and does not crash.
 
 | Button | Component | Notes |
 |---|---|---|
@@ -27,24 +51,51 @@ Icons, wallpapers, the store favicon, and the cockpit look are original to this 
 | All Apps | in-launcher drawer | Does not leave the app |
 | NEMESIS | `com.nemesis.manager/com.nemesis.manager.MainActivity` | NEMESIS Manager |
 
-## Install (NEMESIS or USB)
+## Before you install
 
-The package id is `nathan.g70-cockpit-launcher`.
+1. Park. Install and first-test only with the car parked.
+2. On the head unit, open **Setup → General → SW Info** (or **SW Info/Update**). You need a **Gen5W** unit with **`S5W_M`** and, for NEMESIS, firmware **250818 or later**.
+3. NEMESIS must already be installed.
+4. USB stick formatted FAT32 or exFAT.
 
-**From a USB stick (Option 2 style):** unzip `G70-Cockpit-USB-1.0.zip` so `NEMESIS.data` is at the **root** of an exFAT/FAT32 stick and `packages/nathan.g70-cockpit-launcher-1.0.zip` sits next to it. Insert the stick and confirm the install in NEMESIS.
+## Install (NEMESIS USB)
 
-**From NEMESIS Manager:** install the store zip `nathan.g70-cockpit-launcher-1.0.zip` (once it is listed, or from the USB package tab).
+The NEMESIS package id is `zubie.stinger-cockpit-launcher`. The Android application id is `com.zubie.stingerhome`. The home screen label is **Stinger Cockpit**.
 
-The APK declares `HOME` + `DEFAULT`. This unit has no `pm set-home-activity` (API 19). After install, press **Home** and choose **G70 Cockpit**, then **Always**. The stock launcher stays installed.
+**From a USB stick:** unzip `Stinger-Cockpit-USB-1.0.zip` so `NEMESIS.data` is at the **root** of the stick and `packages/zubie.stinger-cockpit-launcher-1.0.zip` sits next to it. `NEMESIS.data` already has `type=install`. Park, ignition on, wait for the nav screen, plug in the stick, and confirm the install in NEMESIS.
+
+**From NEMESIS Manager:** install the store zip `zubie.stinger-cockpit-launcher-1.0.zip` (USB package tab).
+
+The APK declares `HOME` + `DEFAULT`. This unit has no `pm set-home-activity` (API 19). After install, press **Home** and choose **Stinger Cockpit**, then **Always**. The stock launcher stays installed.
 
 ## Uninstall
 
-Uninstall the package from NEMESIS Manager. The pre-uninstall hook starts the stock home (`com.android.launcher3/.view.Launcher`) first, then `pm uninstall`s this app. Android drops the preferred HOME entry with the package, so the unit returns to the factory launcher. You can also use Setup → Stock Launcher, or long-press the home screen, before uninstalling.
+Uninstall the package from **NEMESIS Manager → My Packages → Stinger Cockpit Launcher → Uninstall**. The pre-uninstall hook starts the stock home (`com.android.launcher3/.view.Launcher`) first, then `pm uninstall`s this app. Android drops the preferred HOME entry with the package, so the unit returns to the factory launcher. You can also use Setup → Stock Launcher, or long-press the home screen, before uninstalling.
 
-An *update* of the same package id keeps the app in place and runs `pm install -r`, so your settings survive.
+An *update* of the same package id and the same signer keeps the app in place and runs `pm install -r`, so your settings survive.
+
+## Signing caveat
+
+This build is signed with a **new local key** (`CN=Stinger Cockpit Launcher`). It cannot update the original G70 Cockpit app (`com.nathan.g70home` / `nathan.g70-cockpit-launcher`), and a later build signed with a different key cannot update this one. Uninstall first, then install with `type=install`.
+
+## What to confirm on the car
+
+- **SW Info** and screen size (this UI assumes the Gen5W **1920×720** wide unit).
+- After install, press Home and set **Stinger Cockpit** / **Always**. Confirm **Setup → Stock Launcher** (or a long-press) returns to the factory home before you rely on it.
+- **Phone**, **Media**, **Navigation**, **Setup** tiles, and **Connected Services**: do they open the right stock apps? On Kia the connected-services app may be Kia Connect / UVO rather than Genesis Connected Services; the code still uses the shared `BluelinkUvoMenu` component and the factory `BLUELINK_SHORTCUT` broadcast (shown as “Kia Connect”).
+- **Drive mode** on the Cockpit page: Comfort / Eco / Sport should appear if the BCM listener works. Smart, Custom, and Sport+ are **not mapped yet** and may show as `MODE n` until you note the number while turning the knob (parked).
+- **Climate** hub: readouts first. Only then try a single parked tap (fan or temp). These DATC writes were proven on other Gen5W units, not on this Stinger.
+- If you have no electronically controlled suspension or no EV app, those tiles simply stay hidden or unused.
+
+## Risks
+
+- This replaces the **HOME** screen if you choose Always. The uninstall hook and Stock Launcher tile are the way back. Install only while parked.
+- Climate buttons send real DATC / USM commands. They are tap-only, but the encodings are unverified on a Stinger.
+- Vehicle data is read-only except those explicit climate/seat taps and the button-mapping writes (same ModeManager calls the stock Button settings use). Drive mode is **read** through a passive BCM listener; the app never calls `getDriveMode()` because that can pop the drive-mode OSD.
+- NEMESIS is a root tool. This package is not a firmware flash, but you are responsible for how you use it.
 
 ## License
 
-[GPL-3.0](LICENSE). See [NOTICE](NOTICE) for third-party attributions. See [BUILDING.md](BUILDING.md) to build from source.
+[GPL-3.0](LICENSE). See [NOTICE](NOTICE) for credits and third-party attributions. See [BUILDING.md](BUILDING.md) to build from source.
 
-The Android application id is `com.nathan.g70home`.
+Upstream: https://github.com/nathanflippi-rgb/g70-cockpit-launcher
