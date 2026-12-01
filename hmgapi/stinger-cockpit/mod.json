@@ -1,0 +1,47 @@
+{
+  "id": "stinger-cockpit",
+  "name": "Stinger Cockpit (app + menu tile)",
+  "version": "1.0.0",
+  "hmgapi": ">=1.1.0",
+  "authors": [
+    "Zubie"
+  ],
+  "license": "GPL-3.0",
+  "description": "Installs the Stinger Cockpit app and adds its all-apps tile and star key action. Not with the plain NEMESIS app package.",
+  "conflicts": [
+    "stinger-cockpit-shortcut"
+  ],
+  "apps": [
+    {
+      "apk": "app/StingerCockpit.apk",
+      "package": "com.zubie.stingerhome"
+    }
+  ],
+  "provides": {
+    "launcher": [
+      {
+        "id": "cockpit",
+        "title": "Stinger Cockpit",
+        "package": "com.zubie.stingerhome",
+        "class": ".MainActivity",
+        "icon": "icons/icon.png",
+        "icon_night": "icons/icon_night.png",
+        "icon_disabled": "icons/icon_disabled.png",
+        "icon_disabled_night": "icons/icon_disabled_night.png"
+      }
+    ],
+    "star_key": [
+      {
+        "id": "open",
+        "title": "Open Stinger Cockpit",
+        "activity": {
+          "package": "com.zubie.stingerhome",
+          "class": ".MainActivity"
+        }
+      }
+    ]
+  },
+  "nemesis_conflicts": [
+    "zubie.stinger-cockpit-launcher"
+  ]
+}
