@@ -1,16 +1,16 @@
 #!/system/bin/sh
-# Shared by the G70 Cockpit NEMESIS hooks. KitKat toolbox: prefer builtins.
+# Shared by the Stinger Cockpit NEMESIS hooks. KitKat toolbox: prefer builtins.
 export PATH=/data/nemesis/bin:/sbin:/vendor/bin:/system/sbin:/system/bin:/system/xbin
 umask 022
 
-ID=nathan.g70-cockpit-launcher
-PKG=com.nathan.g70home
-APK=files/g70-cockpit-launcher.apk
-TMP_APK=/data/local/tmp/g70-cockpit-launcher.apk
+ID=zubie.stinger-cockpit-launcher
+PKG=com.zubie.stingerhome
+APK=files/stinger-cockpit-launcher.apk
+TMP_APK=/data/local/tmp/stinger-cockpit-launcher.apk
 STOCK_HOME=com.android.launcher3/com.android.launcher3.view.Launcher
-OUR_HOME=com.nathan.g70home/.MainActivity
+OUR_HOME=com.zubie.stingerhome/.MainActivity
 
-log() { echo "G70 Cockpit: $1"; }
+log() { echo "Stinger Cockpit: $1"; }
 
 toast() {
     [ "$(getprop sys.boot_completed)" = 1 ] || return 0

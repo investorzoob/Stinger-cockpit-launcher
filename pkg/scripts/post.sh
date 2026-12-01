@@ -12,10 +12,10 @@ if ! wait_android; then
 fi
 if ! pm_install; then
     log "FAIL: pm install didn't succeed (output above). Nothing else changed."
-    toast "G70 Cockpit couldn't be installed: see NEMESIS's log"
+    toast "Stinger Cockpit couldn't be installed: see NEMESIS's log"
     exit 1
 fi
 am start -n "$OUR_HOME" >/dev/null 2>&1
-log "installed. Press Home and choose G70 Cockpit, Always, to make it the default. Stock home stays installed."
-toast "G70 Cockpit installed — press Home and choose Always"
+log "installed. Press Home and choose Stinger Cockpit, Always, to make it the default. Stock home stays installed."
+toast "Stinger Cockpit installed — press Home and choose Always"
 exit 0

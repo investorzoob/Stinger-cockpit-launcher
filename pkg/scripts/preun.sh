@@ -26,7 +26,7 @@ case $r in
     *Success*)
         start_stock_home
         log "removed; stock launcher restored"
-        toast "G70 Cockpit removed — stock home restored"
+        toast "Stinger Cockpit removed — stock home restored"
         exit 0 ;;
 esac
 log "FAIL: pm uninstall didn't succeed (output above): the package stays"

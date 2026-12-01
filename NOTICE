@@ -1,5 +1,10 @@
-G70 Cockpit Launcher
+Stinger Cockpit Launcher
+
+This is a Kia Stinger adaptation of G70 Cockpit Launcher
 Copyright (C) 2026 Nathan Flippo
+
+The Stinger-specific modifications in this tree are part of the same
+GPL-3.0 work and are intended for a 2022 Kia Stinger Gen5W head unit.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -9,12 +14,17 @@ the Free Software Foundation, either version 3 of the License, or
 Third-party material (MIT) incorporated with attribution:
 
 - Vehicle telemetry helpers were adapted from HU Gauges (com.nathan.hugauges),
-  written for the same head unit.
+  written for the same generation of head unit.
 - Climate command encodings follow the proven DATC / USM binders documented
   in Gen5WLauncher (MIT), DirectCarServiceBridge. No Gen5WLauncher code is
   required at runtime; this app has no dependency on that launcher or its
   theme packs.
 
 Icons, wallpapers, favicon, and the cockpit visual design are original
-works for this project. They are not taken from ccNC or any other
-third-party launcher.
+works for the upstream G70 project (clean line icons with a copper sport
+accent). They are not Kia or Genesis trademark logos, and no official
+Kia/Stinger artwork has been added in this adaptation.
+
+This English/Stinger build is signed with a new local key
+(CN=Stinger Cockpit Launcher). It cannot update an install of the original
+G70 package, which uses a different application id and signer.

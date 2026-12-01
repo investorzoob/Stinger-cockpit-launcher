@@ -21,3 +21,6 @@ secrets/
 .DS_Store
 *.swp
 previews/_*.html
+
+# Local signing material
+private/

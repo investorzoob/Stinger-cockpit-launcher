@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.nathan.g70home"
+    package="com.zubie.stingerhome"
     android:versionCode="10"
     android:versionName="1.0">
 
@@ -59,11 +59,11 @@
 
         <receiver android:name=".KeyReceiver" android:exported="true">
             <intent-filter>
-                <action android:name="com.nathan.g70home.action.NEMESIS" />
-                <action android:name="com.nathan.g70home.action.HU_GAUGES" />
-                <action android:name="com.nathan.g70home.action.ALL_APPS" />
-                <action android:name="com.nathan.g70home.action.AUDIO" />
-                <action android:name="com.nathan.g70home.action.COCKPIT" />
+                <action android:name="com.zubie.stingerhome.action.NEMESIS" />
+                <action android:name="com.zubie.stingerhome.action.HU_GAUGES" />
+                <action android:name="com.zubie.stingerhome.action.ALL_APPS" />
+                <action android:name="com.zubie.stingerhome.action.AUDIO" />
+                <action android:name="com.zubie.stingerhome.action.COCKPIT" />
             </intent-filter>
         </receiver>
     </application>

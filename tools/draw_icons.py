@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the G70 Cockpit icon family as one consistent set.
+"""Draw the Stinger Cockpit icon family as one consistent set.
 
 All glyphs share the same canvas, padding, stroke weight, rounded caps,
 white body color, and a single copper accent. No third brand colors.
