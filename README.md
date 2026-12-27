@@ -26,6 +26,13 @@ Icons, wallpapers, the store favicon, and the cockpit look are the upstream proj
 
 This has **not** been run on a Stinger yet. Stock app package names, climate commands, and drive-mode numbers are taken from shared Hyundai/Kia/Genesis Gen5W work (and the G70 tree). Confirm them on your car before relying on climate taps or treating gauge labels as exact.
 
+## What's new in 1.1 (sleep after ignition off, 12V and outside temp diagnostics)
+
+- **Sleeps after the car is switched off.** As the home app, Stinger Cockpit starts with the head unit and never closes. Before 1.1 its car poll ran 5 times a second, GPS stayed on, the Start page redrew 12.5 times a second, and climate, Bluetooth, now-playing and weather (an internet request every 30 s) kept polling, ignition off included. That can keep the head unit and the car's modules awake and drain the 12V battery. Now `CarPower` puts all of that to sleep when no car signal (speed, gear or odometer) has been readable for 60 s, when the screen is off and the car is not moving for 30 s, when no launcher screen is showing and the car is not moving for 2 min, or at system shutdown. While asleep, GPS updates are removed, climate, Bluetooth, media and weather polling stop, the redraw drops to once a second, and the car is read once every 10 s only to notice it waking up. Everything resumes when the car moves, a car signal returns, the screen comes on, or a launcher screen opens.
+- The Start page redraw now runs only while its window is visible (it used to run from startup forever, with other apps in front too).
+- **12V charge and outside temp diagnostics** (same as Stinger Gauges 0.11): a rejected battery-sensor value or a failing getter is recorded with the reason, and outside temp also tries `DATC.getAmbientTempC`. `hscan.getBatSoc` is the battery sensor's state of charge, which stays invalid after a battery disconnect until the sensor relearns during a long sleep of the car.
+- **Not run on the car yet.** To confirm the battery-drain part, measure the parked current draw with a clamp meter on the battery negative cable, car locked for 30 min, with 1.0 installed and then with 1.1.
+
 ## What you get
 
 - **Start** page: time-of-day greeting, clock, date, and swipeable cards (weather, connected phone, now playing, quick gauges, shortcuts).
@@ -62,9 +69,9 @@ These are the shared Gen5W `com.hkmc` / `com.daudio` component names from the up
 
 The NEMESIS package id is `zubie.stinger-cockpit-launcher`. The Android application id is `com.zubie.stingerhome`. The home screen label is **Stinger Cockpit**.
 
-**From a USB stick:** unzip `Stinger-Cockpit-USB-1.0.zip` so `NEMESIS.data` is at the **root** of the stick and `packages/zubie.stinger-cockpit-launcher-1.0.zip` sits next to it. `NEMESIS.data` already has `type=install`. Park, ignition on, wait for the nav screen, plug in the stick, and confirm the install in NEMESIS.
+**From a USB stick:** unzip `Stinger-Cockpit-USB-1.1.zip` so `NEMESIS.data` is at the **root** of the stick and `packages/zubie.stinger-cockpit-launcher-1.1.zip` sits next to it. `NEMESIS.data` already has `type=install`. Park, ignition on, wait for the nav screen, plug in the stick, and confirm the install in NEMESIS.
 
-**From NEMESIS Manager:** install the store zip `zubie.stinger-cockpit-launcher-1.0.zip` (USB package tab).
+**From NEMESIS Manager:** install the store zip `zubie.stinger-cockpit-launcher-1.1.zip` (USB package tab).
 
 The APK declares `HOME` + `DEFAULT`. This unit has no `pm set-home-activity` (API 19). After install, press **Home** and choose **Stinger Cockpit**, then **Always**. The stock launcher stays installed.
 
