@@ -66,16 +66,23 @@ final class HomeView extends View {
         setClickable(true);
         buildApps();
         sprint.load();
-        h.post(pulse);
     }
 
+    // v1.1: the 12.5 Hz redraw used to run from construction for as long as the process lived, screen off and
+    // other apps in front included. It now runs only while this window is visible, and slows to 1 Hz when the car is off.
     private final Runnable pulse = new Runnable() {
         public void run() {
             updateG();
             invalidate();
-            h.postDelayed(this, 80);
+            h.postDelayed(this, CarPower.asleep ? 1000 : 80);
         }
     };
+
+    @Override protected void onWindowVisibilityChanged(int v) {
+        super.onWindowVisibilityChanged(v);
+        h.removeCallbacks(pulse);
+        if (v == VISIBLE) h.post(pulse);
+    }
 
     void setPage(int p, boolean anim) {
         page = Math.max(0, Math.min(N - 1, p));

@@ -26,6 +26,7 @@ final class Live {
         INST = new Live();
         INST.app = c.getApplicationContext();
         INST.calib.load(Prefs.raw());
+        CarPower.init(INST.app);
         GpsSpeed.start(INST.app);
         try {
             INST.vehicle = new VehicleSource(INST.app);
@@ -46,7 +47,8 @@ final class Live {
                 try {
                     tick();
                 } catch (Throwable ignored) {}
-                try { Thread.sleep(200); } catch (InterruptedException e) { return; }
+                // v1.1: 5 polls a second while the car is on, one every 10 s after it is switched off (see CarPower)
+                try { CarPower.pause(200); } catch (InterruptedException e) { return; }
             }
         }
     };
@@ -59,10 +61,12 @@ final class Live {
                 vehicle.poll(s, calib);
                 sample = s;
                 vehicleOk = true;
+                CarPower.feed(s.ok[Sig.SPEED] || s.ok[Sig.GEAR] || s.ok[Sig.ODO], s.v(Sig.SPEED));
             } catch (Throwable t) {
                 vehicleErr = t.getClass().getSimpleName();
             }
         }
+        if (CarPower.asleep) return; // no climate, Bluetooth, media or weather (internet) polling while the car is off
         if (ticks % 2 == 0) {
             try { climate.poll(); } catch (Throwable ignored) {}
         }
