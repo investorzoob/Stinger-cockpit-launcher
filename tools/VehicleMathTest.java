@@ -19,8 +19,6 @@ public final class VehicleMathTest {
         no("soc 255", VehicleMath.validSoc(255.0));
         no("soc -1", VehicleMath.validSoc(-1.0));
         no("soc null", VehicleMath.validSoc(null));
-        no("socStatus flag 1", VehicleMath.validSocStatus(1.0));
-        yes("socStatus 72", VehicleMath.validSocStatus(72.0));
 
         if (fails > 0) {
             System.err.println(fails + " failed");

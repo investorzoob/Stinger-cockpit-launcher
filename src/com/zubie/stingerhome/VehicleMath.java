@@ -19,14 +19,6 @@ final class VehicleMath {
         return v != null && v >= 0 && v <= 100 && v != 255;
     }
 
-    /**
-     * getSocStatus is a status flag on some firmwares (0/1) and a percent on others.
-     * Treat only 2..100 as a charge percent so a flag cannot show as 0% or 1%.
-     */
-    static boolean validSocStatus(Double v) {
-        return v != null && v >= 2 && v <= 100;
-    }
-
     static boolean validTempF(float f) {
         return !Float.isNaN(f) && f != INVALID_TEMP && f > -60f && f < 160f;
     }

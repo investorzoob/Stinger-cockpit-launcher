@@ -239,8 +239,7 @@ public final class VehicleSource implements Source {
         }
         r = call(bcmTarget, "getBatSocSegment"); v = num(r);
         if (VehicleMath.validSoc(v)) { put(s, Sig.BAT12, r, "BCM.getBatSocSegment", v); return; }
-        r = call(bcmTarget, "getSocStatus"); v = num(r);
-        if (VehicleMath.validSocStatus(v)) { put(s, Sig.BAT12, r, "BCM.getSocStatus", v); return; }
+        // getSocStatus is a flag on this Stinger (live value 0), never a 0-100% charge.
         miss(s, Sig.BAT12, hscanRaw, "hscan.getBatSoc", why + diag);
     }
 
@@ -249,6 +248,8 @@ public final class VehicleSource implements Source {
         appendDiag(b, "BATSNSRState", call(hscan, "getBATSNSRState"));
         appendDiag(b, "BATSNSRInvalid", call(hscan, "getBATSNSRInvalid"));
         appendDiag(b, "BATSNSRError", call(hscan, "getBATSNSRError"));
+        Object bcmTarget = bcm != null ? bcm : bcmSvc;
+        appendDiag(b, "getSocStatus", call(bcmTarget, "getSocStatus"));
         return b.length() == 0 ? "" : "; " + b;
     }
 

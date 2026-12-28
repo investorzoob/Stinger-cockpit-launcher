@@ -29,8 +29,8 @@ This has **not** been run on a Stinger yet. Stock app package names, climate com
 ## What's new in 1.2 (outside temp from DATC listeners, 12V BCM fallbacks)
 
 - **Outside temp** on this Stinger firmware is not available from `DATCManager.getAmbientTempF/C` or `getDatcStatus`. Live `dumpsys com.hkmc.micom.datc` still shows `mAmbientTempC: 15.0` / `mAmbientTempF: 59.0`. Version 1.2 registers `DATCManager.addDATCListener` and `addTemperatureListener` (and an `IDATCListener` binder, same pattern as drive mode) so `DatcStatus.getAmbientTempF/C` and `onOuterTempChanged` can fill the reading. The older getters stay as fallbacks. Listeners are unregistered while `CarPower` is asleep and registered again on wake.
-- **12V charge** still starts with `hscan.getBatSoc`. On this car that stayed invalid (`255`) even after 4+ hours parked. If it is not 0–100, the app tries `BCM.getBatSoc_M`, `getBatSocSegment`, and `getSocStatus`, and records `getBATSNSRState` / `getBATSNSRInvalid` / `getBATSNSRError` in the miss reason. The Cockpit strip shows charge as `%`.
-- **Not run on the car yet.** Confirm outside temp and 12V charge on the Cockpit page after install.
+- **12V charge** still starts with `hscan.getBatSoc`. On this car that stayed invalid (`-1` / `255`) even after 4+ hours parked. If it is not 0–100, the app tries `BCM.getBatSoc_M` and `getBatSocSegment` when those are 0–100. `getSocStatus` is a flag on this Stinger (live value `0`) and is recorded only as a diagnostic, never as the charge percent. The miss reason also records `getBATSNSRState` / `getBATSNSRInvalid` / `getBATSNSRError`. The Cockpit strip shows charge as `%`.
+- Live in-car test: outside temp is live via the DATC listener. 12V charge still waits for a 0–100 sensor or BCM percent; `getSocStatus` is not used as that percent.
 
 ## What's new in 1.1 (sleep after ignition off, 12V and outside temp diagnostics)
 
