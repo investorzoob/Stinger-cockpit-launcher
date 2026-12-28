@@ -8,6 +8,7 @@ public class App extends Application {
         Prefs.init(this);
         CrashGuard.install(this);
         Live.start(this);
+        DatcOutsideTemp.init(this);
         // v1.1: tell CarPower when any launcher screen is showing, so polling resumes at once
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             public void onActivityStarted(android.app.Activity a) { CarPower.visible(true); }

@@ -40,6 +40,6 @@ Requires an Android SDK `build-tools` with `aapt`, `d8`, `zipalign`, and `apksig
 
 Outputs (under `STINGER_COCKPIT_OUT`, default `/workspace/stinger-cockpit-launcher-out`):
 
-- signed APK (`StingerCockpit-1.1.apk`)
-- `zubie.stinger-cockpit-launcher-1.1.zip` (NEMESIS store package)
-- USB installer zip `Stinger-Cockpit-USB-1.1.zip` (`NEMESIS.data` at the stick root, package under `packages/`)
+- signed APK (`StingerCockpit-1.2.apk`)
+- `zubie.stinger-cockpit-launcher-1.2.zip` (NEMESIS store package)
+- USB installer zip `Stinger-Cockpit-USB-1.2.zip` (`NEMESIS.data` at the stick root, package under `packages/`)
