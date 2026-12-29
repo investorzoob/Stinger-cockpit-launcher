@@ -26,6 +26,12 @@ Icons, wallpapers, the store favicon, and the cockpit look are the upstream proj
 
 This has **not** been run on a Stinger yet. Stock app package names, climate commands, and drive-mode numbers are taken from shared Hyundai/Kia/Genesis Gen5W work (and the G70 tree). Confirm them on your car before relying on climate taps or treating gauge labels as exact.
 
+## What's new in 1.2 (outside temp from DATC listeners, 12V BCM fallbacks)
+
+- **Outside temp** on this Stinger firmware is not available from `DATCManager.getAmbientTempF/C` or `getDatcStatus`. Live `dumpsys com.hkmc.micom.datc` still shows `mAmbientTempC: 15.0` / `mAmbientTempF: 59.0`. Version 1.2 registers `DATCManager.addDATCListener` and `addTemperatureListener` (and an `IDATCListener` binder, same pattern as drive mode) so `DatcStatus.getAmbientTempF/C` and `onOuterTempChanged` can fill the reading. The older getters stay as fallbacks. Listeners are unregistered while `CarPower` is asleep and registered again on wake.
+- **12V charge** still starts with `hscan.getBatSoc`. On this car that stayed invalid (`-1` / `255`) even after 4+ hours parked. If it is not 0–100, the app tries `BCM.getBatSoc_M` and `getBatSocSegment` when those are 0–100. `getSocStatus` is a flag on this Stinger (live value `0`) and is recorded only as a diagnostic, never as the charge percent. The miss reason also records `getBATSNSRState` / `getBATSNSRInvalid` / `getBATSNSRError`. The Cockpit strip shows charge as `%`.
+- Live in-car test: outside temp is live via the DATC listener. 12V charge still waits for a 0–100 sensor or BCM percent; `getSocStatus` is not used as that percent.
+
 ## What's new in 1.1 (sleep after ignition off, 12V and outside temp diagnostics)
 
 - **Sleeps after the car is switched off.** As the home app, Stinger Cockpit starts with the head unit and never closes. Before 1.1 its car poll ran 5 times a second, GPS stayed on, the Start page redrew 12.5 times a second, and climate, Bluetooth, now-playing and weather (an internet request every 30 s) kept polling, ignition off included. That can keep the head unit and the car's modules awake and drain the 12V battery. Now `CarPower` puts all of that to sleep when no car signal (speed, gear or odometer) has been readable for 60 s, when the screen is off and the car is not moving for 30 s, when no launcher screen is showing and the car is not moving for 2 min, or at system shutdown. While asleep, GPS updates are removed, climate, Bluetooth, media and weather polling stop, the redraw drops to once a second, and the car is read once every 10 s only to notice it waking up. Everything resumes when the car moves, a car signal returns, the screen comes on, or a launcher screen opens.
@@ -69,9 +75,9 @@ These are the shared Gen5W `com.hkmc` / `com.daudio` component names from the up
 
 The NEMESIS package id is `zubie.stinger-cockpit-launcher`. The Android application id is `com.zubie.stingerhome`. The home screen label is **Stinger Cockpit**.
 
-**From a USB stick:** unzip `Stinger-Cockpit-USB-1.1.zip` so `NEMESIS.data` is at the **root** of the stick and `packages/zubie.stinger-cockpit-launcher-1.1.zip` sits next to it. `NEMESIS.data` already has `type=install`. Park, ignition on, wait for the nav screen, plug in the stick, and confirm the install in NEMESIS.
+**From a USB stick:** unzip `Stinger-Cockpit-USB-1.2.zip` so `NEMESIS.data` is at the **root** of the stick and `packages/zubie.stinger-cockpit-launcher-1.2.zip` sits next to it. `NEMESIS.data` already has `type=install`. Park, ignition on, wait for the nav screen, plug in the stick, and confirm the install in NEMESIS.
 
-**From NEMESIS Manager:** install the store zip `zubie.stinger-cockpit-launcher-1.1.zip` (USB package tab).
+**From NEMESIS Manager:** install the store zip `zubie.stinger-cockpit-launcher-1.2.zip` (USB package tab).
 
 The APK declares `HOME` + `DEFAULT`. This unit has no `pm set-home-activity` (API 19). After install, press **Home** and choose **Stinger Cockpit**, then **Always**. The stock launcher stays installed.
 

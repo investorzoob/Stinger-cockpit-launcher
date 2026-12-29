@@ -406,7 +406,7 @@ final class HomeView extends View {
         // Slim metrics strip — keeps 12V / odo / outside / steer without crowding the timers
         float barT = 260, barB = 308;
         Ui.card(c, 48, barT, w - 48, barB, 14);
-        String bat = dash(live, Sig.BAT12, "V", 1);
+        String bat = dash(live, Sig.BAT12, "%", 0);
         String odo = dash(live, Sig.ODO, "mi", 0);
         String out = live == null || Double.isNaN(live.sample.v(Sig.OUTTEMP)) ? "—"
                 : (Prefs.useFahrenheit() ? Math.round(live.sample.v(Sig.OUTTEMP)) + "°F"
